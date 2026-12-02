@@ -117,6 +117,20 @@
     }, { passive: true });
   }
 
+  // serviços: a luz e a foto de cada cartão seguem o mouse
+  if (!calm && matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.card').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--px', `${e.clientX - r.left}px`);
+        card.style.setProperty('--py', `${e.clientY - r.top}px`);
+        card.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+        card.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+      }, { passive: true });
+      card.addEventListener('pointerleave', () => { card.style.setProperty('--mx', 0); card.style.setProperty('--my', 0); });
+    });
+  }
+
   // contato
   const status = document.querySelector('.status');
   document.getElementById('brief').addEventListener('submit', e => {
